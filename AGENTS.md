@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The app is one self-contained static page, `docs/index.html` (HTML, CSS and vanilla JS inline, no dependencies, relative URLs only). Why: GitHub Pages serves `/docs` from a repository subpath with no build.
+- Edit only `docs/index.html`, then run `bun run sync:static` to refresh `public/rice.html`; never edit the copy. Why: one implementation; `src/test/static-app-sync.test.ts` fails when they differ.
+- `src/routes/index.tsx` only shows `/rice.html` in a full-page iframe; do not reimplement the tool in React. Keep `docs/.nojekyll`.
+- No backend, storage, external APIs or chart libraries. Why: the brief requires a frontend-only tool with in-memory state.
